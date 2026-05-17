@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison Élite — Премиум Кейтеринг</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-home">
+
+<!-- NAV -->
+<nav id="nav" class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <svg class="logo-svg" viewBox="0 0 44 44" fill="none">
+        <circle cx="22" cy="22" r="20" stroke="currentColor" stroke-width="0.8"/>
+        <path d="M22 8 C16 8 10 14 10 22 C10 30 16 36 22 36 C28 36 34 30 34 22 C34 14 28 8 22 8Z" stroke="currentColor" stroke-width="0.6" fill="none"/>
+        <path d="M14 18 Q22 14 30 18" stroke="currentColor" stroke-width="1" fill="none" stroke-linecap="round"/>
+        <path d="M14 22 Q22 26 30 22" stroke="currentColor" stroke-width="1" fill="none" stroke-linecap="round"/>
+        <path d="M14 26 Q22 22 30 26" stroke="currentColor" stroke-width="0.7" fill="none" stroke-linecap="round" opacity="0.6"/>
+        <circle cx="22" cy="22" r="3" stroke="currentColor" stroke-width="0.6" fill="none"/>
+      </svg>
+      <span>Maison Élite</span>
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="menu.html" class="nav-link">Меню</a>
+      <a href="staff.html" class="nav-link">Персонал</a>
+      <a href="order.html" class="nav-link">Заказать</a>
+      <a href="about.html" class="nav-link">О нас</a>
+    </div>
+    <div class="nav-actions">
+      <div id="nav-user-block" style="display:none" class="nav-user-block">
+        <span id="nav-username"></span>
+        <button class="btn-ghost" onclick="logout()">Выйти</button>
+        <a href="cabinet.html" class="btn-outline-sm">Кабинет</a>
+      </div>
+      <button id="nav-auth-btn" class="btn-gold" onclick="openModal('auth-modal')">Войти</button>
+      <button class="nav-burger" id="nav-burger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-overlay"></div>
+    <div class="hero-pattern"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-emblem" id="hero-emblem">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="60" cy="60" r="56" stroke="#c9a87c" stroke-width="0.6" stroke-dasharray="6 5"/>
+        <circle cx="60" cy="60" r="48" stroke="#c9a87c" stroke-width="0.3" opacity="0.5"/>
+        <!-- Dome / cloche -->
+        <path d="M30 72 Q30 42 60 38 Q90 42 90 72" stroke="#c9a87c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <line x1="26" y1="72" x2="94" y2="72" stroke="#c9a87c" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Handle -->
+        <ellipse cx="60" cy="38" rx="5" ry="4" stroke="#c9a87c" stroke-width="1.2" fill="none"/>
+        <line x1="60" y1="34" x2="60" y2="28" stroke="#c9a87c" stroke-width="1"/>
+        <circle cx="60" cy="27" r="3" stroke="#c9a87c" stroke-width="1" fill="none"/>
+        <!-- Plate details -->
+        <path d="M36 72 Q36 65 60 63 Q84 65 84 72" stroke="#c9a87c" stroke-width="0.7" fill="none" opacity="0.5"/>
+        <!-- Stars -->
+        <text x="60" y="90" text-anchor="middle" font-family="serif" font-size="9" fill="#c9a87c" letter-spacing="6" opacity="0.8">  </text>
+        <!-- Year -->
+        
+      </svg>
+    </div>
+    <p class="hero-tagline" id="hero-tagline">Премиум кейтеринг · Могилёв</p>
+    <h1 class="hero-title" id="hero-title">
+      <span class="hero-title-line">Maison</span>
+      <span class="hero-title-line italic">Élite</span>
+    </h1>
+    <p class="hero-sub" id="hero-sub">Высокое искусство гастрономии для ваших мероприятий</p>
+    <div class="hero-actions" id="hero-actions">
+      <a href="menu.html" class="btn-hero-primary">Смотреть меню</a>
+      <a href="order.html" class="btn-hero-secondary">Оформить заказ</a>
+      <button class="btn-hero-ghost" onclick="openModal('auth-modal')">Зарегистрироваться</button>
+    </div>
+    <div class="hero-scroll" id="hero-scroll">
+      <span>Прокрутите</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES STRIP -->
+<section class="features-strip">
+  <div class="container">
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2M8 12l2 2 4-4"/></svg>
+        </div>
+        <div class="feature-text">
+          <strong>Свежие продукты</strong>
+          <span>Локальные фермерские поставки</span>
+        </div>
+      </div>
+      <div class="feature-divider"></div>
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="feature-text">
+          <strong>Профессиональная команда</strong>
+          <span>Шеф-повара и сомелье</span>
+        </div>
+      </div>
+      <div class="feature-divider"></div>
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="feature-text">
+          <strong>Любой формат</strong>
+          <span>Корпоративы, свадьбы, банкеты</span>
+        </div>
+      </div>
+      <div class="feature-divider"></div>
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="feature-text">
+          <strong>Доставка по Могилёву</strong>
+          <span>Пунктуально и бережно</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE DISHES PREVIEW -->
+<section class="section-preview">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">Авторское меню</p>
+      <h2 class="section-title">Шедевры нашей кухни</h2>
+      <div class="gold-rule"></div>
+    </div>
+    <div class="preview-grid" id="home-dishes-grid">
+      <!-- Loaded by JS -->
+      <div class="preview-card skeleton"></div>
+      <div class="preview-card skeleton"></div>
+      <div class="preview-card skeleton"></div>
+    </div>
+    <div class="section-cta">
+      <a href="menu.html" class="btn-outline-gold">Полное меню →</a>
+    </div>
+  </div>
+</section>
+
+<!-- STAFF PREVIEW -->
+<section class="section-staff-preview">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">Наша команда</p>
+      <h2 class="section-title">Мастера своего дела</h2>
+      <div class="gold-rule"></div>
+    </div>
+    <div class="staff-preview-grid" id="home-staff-grid">
+      <div class="staff-card skeleton"></div>
+      <div class="staff-card skeleton"></div>
+      <div class="staff-card skeleton"></div>
+    </div>
+    <div class="section-cta">
+      <a href="staff.html" class="btn-outline-gold">Вся команда →</a>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="section-quote">
+  <div class="container">
+    <blockquote class="quote-block">
+      <div class="quote-mark">"</div>
+      <p>Мы не просто готовим еду — мы создаём воспоминания,<br>которые останутся с вашими гостями навсегда.</p>
+      <cite>— Команда Maison Élite</cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">Maison Élite</div>
+        <p>Премиум кейтеринг в Могилёве.<br>С 2026 года создаём незабываемые гастрономические события.</p>
+      </div>
+      <div class="footer-nav">
+        <strong>Навигация</strong>
+        <a href="menu.html">Меню</a>
+        <a href="staff.html">Персонал</a>
+        <a href="order.html">Заказать</a>
+        <a href="about.html">О нас</a>
+      </div>
+      <div class="footer-contact">
+        <strong>Контакты</strong>
+        <span>+375 (29) 000-00-00</span>
+        <span>info@maison-elite.by</span>
+        <span>Могилёв, Беларусь</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Maison Élite. Все права защищены.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- AUTH MODAL -->
+<div id="auth-modal" class="modal-overlay" style="display:none">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('auth-modal')"></button>
+    <div class="modal-logo">Maison Élite</div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchTab(this,'tab-login')">Вход</button>
+      <button class="modal-tab" onclick="switchTab(this,'tab-reg')">Регистрация</button>
+    </div>
+    <div id="tab-login" class="modal-form">
+      <div class="form-group"><label>Email</label><input type="email" id="l-email" placeholder="your@email.com"></div>
+      <div class="form-group"><label>Пароль</label><input type="password" id="l-pass" placeholder="••••••••"></div>
+      <button class="btn-gold-full" onclick="doLogin()">Войти</button>
+    </div>
+    <div id="tab-reg" class="modal-form" style="display:none">
+      <div class="form-row-2">
+        <div class="form-group"><label>Имя *</label><input type="text" id="r-name" placeholder="Александр"></div>
+        <div class="form-group"><label>Фамилия</label><input type="text" id="r-last" placeholder="Иванов"></div>
+      </div>
+      <div class="form-group"><label>Телефон</label><input type="tel" id="r-phone" placeholder="+375 (29) 000-00-00"></div>
+      <div class="form-group"><label>Email *</label><input type="email" id="r-email" placeholder="your@email.com"></div>
+      <div class="form-group"><label>Пароль *</label><input type="password" id="r-pass" placeholder="Минимум 6 символов"></div>
+      <div class="form-group">
+        <label>Роль</label>
+        <div class="role-select" id="role-select">
+          <div class="role-opt active" data-role="client" onclick="selectRole(this)">
+            <span class="role-icon"></span>
+            <span class="role-name">Клиент</span>
+            <span class="role-desc">Заказывать еду</span>
+          </div>
+          <div class="role-opt" data-role="cook" onclick="selectRole(this)">
+            <span class="role-icon"></span>
+            <span class="role-name">Повар</span>
+            <span class="role-desc">Готовить заказы</span>
+          </div>
+          <div class="role-opt" data-role="driver" onclick="selectRole(this)">
+            <span class="role-icon"></span>
+            <span class="role-name">Водитель</span>
+            <span class="role-desc">Доставлять заказы</span>
+          </div>
+          <div class="role-opt" data-role="admin" onclick="selectRole(this)">
+            <span class="role-icon"></span>
+            <span class="role-name">Администратор</span>
+            <span class="role-desc">Управлять системой</span>
+          </div>
+        </div>
+      </div>
+      <button class="btn-gold-full" onclick="doRegister()">Зарегистрироваться</button>
+    </div>
+    <div id="auth-msg" class="auth-msg"></div>
+  </div>
+</div>
+
+<!-- DISH DETAIL MODAL -->
+<div id="dish-modal" class="modal-overlay" style="display:none">
+  <div class="modal-box modal-dish">
+    <button class="modal-close" onclick="closeModal('dish-modal')"></button>
+    <div id="dish-modal-content"></div>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

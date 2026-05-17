@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Панель администратора — Maison Élite</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav id="nav" class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <svg class="logo-svg" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="20" stroke="currentColor" stroke-width="0.8"/><path d="M14 18 Q22 14 30 18" stroke="currentColor" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M14 22 Q22 26 30 22" stroke="currentColor" stroke-width="1" fill="none" stroke-linecap="round"/></svg>
+      <span>Maison Élite</span>
+    </a>
+    <div class="nav-actions" style="margin-left:auto">
+      <div id="nav-user-block" style="display:none" class="nav-user-block">
+        <span id="nav-username"></span>
+        <button class="btn-ghost" onclick="logout()">Выйти</button>
+      </div>
+      <button id="nav-auth-btn" class="btn-gold" onclick="window.location.href='index.html'">На сайт</button>
+    </div>
+  </div>
+</nav>
+
+<div class="admin-layout">
+  <div class="admin-sidebar">
+    <div class="admin-nav-group">
+      <div class="admin-nav-label">Обзор</div>
+      <button class="admin-nav-item active" onclick="showAdminPage('dashboard',this)"> Сводка</button>
+    </div>
+    <div class="admin-nav-group">
+      <div class="admin-nav-label">Заказы</div>
+      <button class="admin-nav-item" onclick="showAdminPage('orders',this)"> Все заказы</button>
+    </div>
+    <div class="admin-nav-group">
+      <div class="admin-nav-label">Меню</div>
+      <button class="admin-nav-item" onclick="showAdminPage('dishes',this)"> Блюда</button>
+    </div>
+    <div class="admin-nav-group">
+      <div class="admin-nav-label">Команда</div>
+      <button class="admin-nav-item" onclick="showAdminPage('staff',this)"> Персонал</button>
+    </div>
+    <div class="admin-nav-group">
+      <div class="admin-nav-label">Склад</div>
+      <button class="admin-nav-item" onclick="showAdminPage('suppliers',this)"> Поставщики</button>
+      <button class="admin-nav-item" onclick="showAdminPage('stock',this)"> Склад</button>
+    </div>
+    <div class="admin-nav-group">
+      <div class="admin-nav-label">Система</div>
+      <button class="admin-nav-item" onclick="showAdminPage('clients',this)"> Клиенты</button>
+      <button class="admin-nav-item" onclick="showAdminPage('users',this)"> Пользователи</button>
+    </div>
+  </div>
+
+  <div class="admin-main">
+
+    <!-- DASHBOARD -->
+    <div id="admin-dashboard" class="admin-page active">
+      <div class="admin-page-title">Сводка</div>
+      <div class="admin-page-sub">Актуальные показатели на сегодня</div>
+      <div class="admin-stats-row" id="admin-stats"></div>
+      <div class="admin-card">
+        <div class="admin-card-title">Последние заказы</div>
+        <div class="data-table-wrap" id="recent-orders-table"></div>
+      </div>
+    </div>
+
+    <!-- ORDERS -->
+    <div id="admin-orders" class="admin-page">
+      <div class="admin-page-title">Заказы</div>
+      <div class="admin-page-sub">Управление всеми заказами системы</div>
+      <div class="admin-card">
+        <div class="data-table-wrap" id="all-orders-table"></div>
+      </div>
+    </div>
+
+    <!-- DISHES -->
+    <div id="admin-dishes" class="admin-page">
+      <div class="admin-page-title">Блюда</div>
+      <div class="admin-page-sub">Управление меню ресторана</div>
+      <div class="admin-form-card">
+        <div class="admin-form-title">Добавить блюдо</div>
+        <div class="form-row-2">
+          <div class="form-group"><label>Название *</label><input type="text" id="nd-name" placeholder="Телятина по-милански"></div>
+          <div class="form-group"><label>Категория *</label>
+            <select id="nd-cat">
+              <option>Горячее</option><option>Закуски</option><option>Салаты</option>
+              <option>Супы</option><option>Десерты</option><option>Напитки</option>
+              <option>Детское</option><option>Вегетарианское</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Цена (BYN) *</label><input type="number" id="nd-price" step="0.5" placeholder="38.00"></div>
+          <div class="form-group"><label>Аллергены</label><input type="text" id="nd-allerg" placeholder="Глютен, Яйца"></div>
+        </div>
+        <div class="form-group"><label>Описание (как в ресторанном меню)</label><textarea id="nd-desc" placeholder="Нежная телятина в хрустящей панировке..."></textarea></div>
+        <div class="form-group"><label>Состав</label><textarea id="nd-ingr" placeholder="Телятина, панировочные сухари, яйца, лимон..."></textarea></div>
+        <div class="form-group"><label>Способ приготовления</label><textarea id="nd-cook" placeholder="Обжаривается на оливковом масле..."></textarea></div>
+        <div class="form-group">
+          <label>Загрузить фото с компьютера</label>
+          <input type="file" id="nd-file-img" accept="image/*" style="display:block;width:100%;padding:0.5rem;background:var(--card);border:1px solid var(--line);color:var(--text1);border-radius:2px">
+          <div class="img-hint">📁 Выберите файл JPG/PNG/WEBP — он сохранится в папку images/dishes/ автоматически</div>
+        </div>
+        <div class="form-group">
+          <label>Или URL фото (если уже загружено / внешняя ссылка)</label>
+          <input type="text" id="nd-img" placeholder="images/dishes/teliatina.jpg или https://..." oninput="previewImg(this,'nd-img-prev')">
+          <img id="nd-img-prev" class="img-preview">
+        </div>
+        <button class="btn-gold" onclick="adminAddDish()">Добавить в меню</button>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-title">Текущее меню (<span id="dishes-count">0</span> позиций)</div>
+        <div class="data-table-wrap" id="dishes-table"></div>
+      </div>
+    </div>
+
+    <!-- STAFF -->
+    <div id="admin-staff" class="admin-page">
+      <div class="admin-page-title">Персонал</div>
+      <div class="admin-page-sub">Управление командой Maison Élite</div>
+      <div class="admin-form-card">
+        <div class="admin-form-title">Добавить сотрудника</div>
+        <div class="form-row-2">
+          <div class="form-group"><label>ФИО *</label><input type="text" id="ns-name" placeholder="Александр Морозов"></div>
+          <div class="form-group"><label>Должность *</label><input type="text" id="ns-pos" placeholder="Шеф-повар"></div>
+          <div class="form-group"><label>Телефон</label><input type="tel" id="ns-phone" placeholder="+375 29 ..."></div>
+          <div class="form-group"><label>Ставка BYN/час</label><input type="number" id="ns-rate" step="0.5"></div>
+        </div>
+        <div class="form-group"><label>Биография</label><textarea id="ns-bio" placeholder="Опыт, специализация, достижения..."></textarea></div>
+        <div class="form-group">
+          <label>Загрузить фото с компьютера</label>
+          <input type="file" id="ns-file-photo" accept="image/*" style="display:block;width:100%;padding:0.5rem;background:var(--card);border:1px solid var(--line);color:var(--text1);border-radius:2px">
+          <div class="img-hint">📁 Выберите файл JPG/PNG/WEBP — сохранится в images/staff/ автоматически</div>
+          <label style="margin-top:0.5rem;display:block">Или URL фото:</label>
+          <input type="text" id="ns-photo" placeholder="images/staff/morozov.jpg или https://..." oninput="previewImg(this,'ns-photo-prev')">
+          <img id="ns-photo-prev" class="img-preview">
+        </div>
+        <button class="btn-gold" onclick="adminAddStaff()">Добавить сотрудника</button>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-title">Команда</div>
+        <div class="data-table-wrap" id="staff-table"></div>
+      </div>
+    </div>
+
+    <!-- SUPPLIERS -->
+    <div id="admin-suppliers" class="admin-page">
+      <div class="admin-page-title">Поставщики</div>
+      <div class="admin-form-card">
+        <div class="admin-form-title">Добавить поставщика</div>
+        <div class="form-row-2">
+          <div class="form-group"><label>Компания *</label><input type="text" id="nsp-name"></div>
+          <div class="form-group"><label>Категория</label><input type="text" id="nsp-cat" placeholder="Мясо, рыба..."></div>
+          <div class="form-group"><label>Контактное лицо</label><input type="text" id="nsp-contact"></div>
+          <div class="form-group"><label>Телефон</label><input type="tel" id="nsp-phone"></div>
+          <div class="form-group"><label>Email</label><input type="email" id="nsp-email"></div>
+        </div>
+        <button class="btn-gold" onclick="adminAddSupplier()">Добавить</button>
+      </div>
+      <div class="admin-card">
+        <div class="data-table-wrap" id="suppliers-table"></div>
+      </div>
+    </div>
+
+    <!-- STOCK -->
+    <div id="admin-stock" class="admin-page">
+      <div class="admin-page-title">Склад</div>
+      <div class="admin-form-card">
+        <div class="admin-form-title">Добавить позицию</div>
+        <div class="form-row-2">
+          <div class="form-group"><label>Название *</label><input type="text" id="nst-name"></div>
+          <div class="form-group"><label>Количество</label><input type="number" id="nst-qty" step="0.1"></div>
+          <div class="form-group"><label>Единица</label><input type="text" id="nst-unit" placeholder="кг, л, шт"></div>
+          <div class="form-group"><label>Мин. остаток</label><input type="number" id="nst-min" step="0.1"></div>
+          <div class="form-group"><label>Поставщик (ID)</label><input type="number" id="nst-sup"></div>
+        </div>
+        <button class="btn-gold" onclick="adminAddStock()">Добавить</button>
+      </div>
+      <div class="admin-card">
+        <div class="data-table-wrap" id="stock-table"></div>
+      </div>
+    </div>
+
+    <!-- CLIENTS -->
+    <div id="admin-clients" class="admin-page">
+      <div class="admin-page-title">Клиенты</div>
+      <div class="admin-card">
+        <div class="data-table-wrap" id="clients-table"></div>
+      </div>
+    </div>
+
+    <!-- USERS -->
+    <div id="admin-users" class="admin-page">
+      <div class="admin-page-title">Пользователи системы</div>
+      <div class="admin-card">
+        <div class="data-table-wrap" id="users-table"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Оформить заказ — Maison Élite</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav id="nav" class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <svg class="logo-svg" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="20" stroke="currentColor" stroke-width="0.8"/><path d="M22 8 C16 8 10 14 10 22 C10 30 16 36 22 36 C28 36 34 30 34 22 C34 14 28 8 22 8Z" stroke="currentColor" stroke-width="0.6" fill="none"/><path d="M14 18 Q22 14 30 18" stroke="currentColor" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M14 22 Q22 26 30 22" stroke="currentColor" stroke-width="1" fill="none" stroke-linecap="round"/><circle cx="22" cy="22" r="3" stroke="currentColor" stroke-width="0.6" fill="none"/></svg>
+      <span>Maison Élite</span>
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html" class="nav-link">Главная</a>
+      <a href="menu.html" class="nav-link">Меню</a>
+      <a href="staff.html" class="nav-link">Персонал</a>
+      <a href="order.html" class="nav-link active">Заказать</a>
+    </div>
+    <div class="nav-actions">
+      <div id="nav-user-block" style="display:none" class="nav-user-block">
+        <span id="nav-username"></span>
+        <button class="btn-ghost" onclick="logout()">Выйти</button>
+        <a href="cabinet.html" class="btn-outline-sm">Кабинет</a>
+      </div>
+      <button id="nav-auth-btn" class="btn-gold" onclick="openModal('auth-modal')">Войти</button>
+      <button class="nav-burger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero-sm" style="padding-bottom:2rem">
+  <div class="container">
+    <p class="section-label">Оформление заказа</p>
+    <h1 class="page-title">Ваш заказ</h1>
+    <div class="gold-rule" style="margin:1rem auto 0"></div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="order-layout">
+    <!-- LEFT COL -->
+    <div class="order-form-col">
+
+      <!-- 1. Contact -->
+      <div class="order-section">
+        <div class="order-section-title">Контактные данные</div>
+        <div class="form-row-2">
+          <div class="form-group"><label>Имя *</label><input type="text" id="o-name" placeholder="Александр"></div>
+          <div class="form-group"><label>Фамилия *</label><input type="text" id="o-last" placeholder="Иванов"></div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group"><label>Телефон *</label><input type="tel" id="o-phone" placeholder="+375 (29) 000-00-00"></div>
+          <div class="form-group"><label>Email *</label><input type="email" id="o-email" placeholder="mail@example.com"></div>
+        </div>
+      </div>
+
+      <!-- 2. Event -->
+      <div class="order-section">
+        <div class="order-section-title">Мероприятие</div>
+        <div class="form-row-2">
+          <div class="form-group"><label>Тип мероприятия</label>
+            <select id="o-event-type">
+              <option value="">Выберите...</option>
+              <option>Корпоративный обед/ужин</option>
+              <option>Свадьба</option>
+              <option>Банкет</option>
+              <option>День рождения</option>
+              <option>Конференция / Фуршет</option>
+              <option>Детский праздник</option>
+              <option>Другое</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Количество гостей</label>
+            <input type="number" id="o-guests" placeholder="10" min="1">
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group"><label>Дата мероприятия</label><input type="date" id="o-date"></div>
+          <div class="form-group"><label>Время начала</label><input type="time" id="o-time"></div>
+        </div>
+      </div>
+
+      <!-- 3. Address -->
+      <div class="order-section">
+        <div class="order-section-title">Место проведения</div>
+        <div class="form-group"><label>Адрес *</label><input type="text" id="o-addr" placeholder="Могилёв, ул. Ленина, д. 1"></div>
+        <div class="form-group" style="margin-top:0.5rem">
+          <label class="check-label"><input type="checkbox" id="o-delivery"> Нужна курьерская доставка</label>
+        </div>
+        <!-- Driver select — показывается когда нужна доставка -->
+        <div id="driver-select-wrap" style="display:none;margin-top:1rem">
+          <div class="order-section-title" style="font-size:0.68rem">Выбрать водителя</div>
+          <div class="staff-selector" id="driver-list"></div>
+        </div>
+      </div>
+
+      <!-- 4. Staff -->
+      <div class="order-section">
+        <div class="order-section-title">Персонал</div>
+        <div class="form-row-2">
+          <div class="form-group"><label>Поваров</label><input type="number" id="s-cook" value="1" min="0"></div>
+          <div class="form-group"><label>Официантов</label><input type="number" id="s-wait" value="2" min="0"></div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group"><label>Ведущий</label><input type="number" id="s-host" value="0" min="0"></div>
+          <div class="form-group"><label>Сомелье</label><input type="number" id="s-som" value="0" min="0"></div>
+        </div>
+      </div>
+
+      <!-- 5. Allergies -->
+      <div class="order-section">
+        <div class="order-section-title">Аллергии и ограничения</div>
+        <div class="check-group">
+          <label class="check-label"><input type="checkbox" name="al" value="nuts"> Орехи</label>
+          <label class="check-label"><input type="checkbox" name="al" value="gluten"> Глютен</label>
+          <label class="check-label"><input type="checkbox" name="al" value="lactose"> Лактоза</label>
+          <label class="check-label"><input type="checkbox" name="al" value="seafood"> Морепродукты</label>
+          <label class="check-label"><input type="checkbox" name="al" value="eggs"> Яйца</label>
+          <label class="check-label"><input type="checkbox" name="al" value="soy"> Соя</label>
+          <label class="check-label"><input type="checkbox" name="al" value="vegan"> Веган</label>
+          <label class="check-label"><input type="checkbox" name="al" value="halal"> Халяль</label>
+        </div>
+      </div>
+
+      <!-- 6. Wishes -->
+      <div class="order-section">
+        <div class="order-section-title">Особые пожелания</div>
+        <div class="form-group"><textarea id="o-wishes" placeholder="Украшение стола, предпочтения по сервировке, тематика и т.д." style="min-height:100px"></textarea></div>
+      </div>
+
+      <!-- 7. Payment -->
+      <div class="order-section">
+        <div class="order-section-title">Способ оплаты</div>
+        <div class="pay-tabs" id="pay-tabs">
+          <button class="pay-tab active" onclick="setPay(this,'cash')"> Наличные</button>
+          <button class="pay-tab" onclick="setPay(this,'card')"> Карта</button>
+          <button class="pay-tab" onclick="setPay(this,'transfer')"> Перевод</button>
+        </div>
+        <div id="card-fields" style="display:none">
+          <div class="form-group"><label>Номер карты</label><input type="text" id="card-num" placeholder="0000 0000 0000 0000" maxlength="19" oninput="fmtCard(this)"></div>
+          <div class="card-payment-grid">
+            <div class="form-group"><label>Срок действия</label><input type="text" id="card-exp" placeholder="ММ/ГГ" maxlength="5" oninput="fmtExp(this)"></div>
+            <div class="form-group"><label>CVV</label><input type="text" id="card-cvv" placeholder="123" maxlength="3"></div>
+          </div>
+          <div class="form-group"><label>Имя на карте</label><input type="text" id="card-name" placeholder="IVAN IVANOV"></div>
+        </div>
+        <div id="transfer-fields" style="display:none;margin-top:0.5rem;padding:1rem;background:var(--bg3);border-radius:var(--r-md)">
+          <p style="font-size:0.88rem;color:var(--text2)">Реквизиты для перевода будут отправлены на ваш email после подтверждения заказа.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <div class="order-sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-title">Ваш заказ</div>
+        <div class="cart-items" id="cart-items-list"></div>
+        <div class="cart-total-row">
+          <span class="cart-total-label">Итого</span>
+          <span class="cart-total-val" id="cart-total-val">0.00 BYN</span>
+        </div>
+        <a href="menu.html" class="btn-outline-gold" style="display:block;text-align:center;margin-bottom:1rem;font-size:0.75rem">+ Добавить блюда</a>
+        <button class="btn-gold-full" onclick="submitOrder()">Подтвердить заказ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div id="success-modal" class="modal-overlay" style="display:none">
+  <div class="modal-box">
+    <div class="success-modal-inner">
+      <div class="success-icon-ring"></div>
+      <div class="modal-logo">Заказ принят!</div>
+      <div class="gold-rule" style="margin:1rem auto"></div>
+      <p style="color:var(--text2);font-size:0.88rem">Номер вашего заказа</p>
+      <div class="order-number" id="success-num">#1001</div>
+      <p style="color:var(--text2);font-style:italic;font-size:0.9rem;margin:1rem 0">Ожидаемое время: 60–90 минут</p>
+      <p style="color:var(--text3);font-size:0.82rem;margin-bottom:1.5rem">Мы свяжемся с вами для подтверждения деталей</p>
+      <a href="cabinet.html" class="btn-gold-full" style="display:block">Мои заказы</a>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div id="auth-modal" class="modal-overlay" style="display:none">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('auth-modal')"></button>
+    <div class="modal-logo">Войдите для заказа</div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchTab(this,'tab-login')">Вход</button>
+      <button class="modal-tab" onclick="switchTab(this,'tab-reg')">Регистрация</button>
+    </div>
+    <div id="tab-login" class="modal-form">
+      <div class="form-group"><label>Email</label><input type="email" id="l-email"></div>
+      <div class="form-group"><label>Пароль</label><input type="password" id="l-pass"></div>
+      <button class="btn-gold-full" onclick="doLoginOrder()">Войти</button>
+    </div>
+    <div id="tab-reg" class="modal-form" style="display:none">
+      <div class="form-row-2">
+        <div class="form-group"><label>Имя *</label><input type="text" id="r-name"></div>
+        <div class="form-group"><label>Фамилия</label><input type="text" id="r-last"></div>
+      </div>
+      <div class="form-group"><label>Телефон</label><input type="tel" id="r-phone"></div>
+      <div class="form-group"><label>Email *</label><input type="email" id="r-email"></div>
+      <div class="form-group"><label>Пароль *</label><input type="password" id="r-pass"></div>
+      <div class="form-group"><label>Роль</label>
+        <div class="role-select" id="role-select">
+          <div class="role-opt active" data-role="client" onclick="selectRole(this)"><span class="role-icon"></span><span class="role-name">Клиент</span></div>
+          <div class="role-opt" data-role="cook" onclick="selectRole(this)"><span class="role-icon"></span><span class="role-name">Повар</span></div>
+          <div class="role-opt" data-role="driver" onclick="selectRole(this)"><span class="role-icon"></span><span class="role-name">Водитель</span></div>
+          <div class="role-opt" data-role="admin" onclick="selectRole(this)"><span class="role-icon"></span><span class="role-name">Админ</span></div>
+        </div>
+      </div>
+      <button class="btn-gold-full" onclick="doRegisterOrder()">Зарегистрироваться</button>
+    </div>
+    <div id="auth-msg" class="auth-msg"></div>
+  </div>
+</div>
+
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 Maison Élite</span></div></div></footer>
+<script src="js/common.js"></script>
+<script src="js/order.js"></script>
+</body>
+</html>

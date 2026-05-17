@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Персонал — Maison Élite</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav id="nav" class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <svg class="logo-svg" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="20" stroke="currentColor" stroke-width="0.8"/><path d="M22 8 C16 8 10 14 10 22 C10 30 16 36 22 36 C28 36 34 30 34 22 C34 14 28 8 22 8Z" stroke="currentColor" stroke-width="0.6" fill="none"/><path d="M14 18 Q22 14 30 18" stroke="currentColor" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M14 22 Q22 26 30 22" stroke="currentColor" stroke-width="1" fill="none" stroke-linecap="round"/><circle cx="22" cy="22" r="3" stroke="currentColor" stroke-width="0.6" fill="none"/></svg>
+      <span>Maison Élite</span>
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html" class="nav-link">Главная</a>
+      <a href="menu.html" class="nav-link">Меню</a>
+      <a href="staff.html" class="nav-link active">Персонал</a>
+      <a href="order.html" class="nav-link">Заказать</a>
+      <a href="about.html" class="nav-link">О нас</a>
+    </div>
+    <div class="nav-actions">
+      <div id="nav-user-block" style="display:none" class="nav-user-block">
+        <span id="nav-username"></span>
+        <button class="btn-ghost" onclick="logout()">Выйти</button>
+        <a href="cabinet.html" class="btn-outline-sm">Кабинет</a>
+      </div>
+      <button id="nav-auth-btn" class="btn-gold" onclick="openModal('auth-modal')">Войти</button>
+      <button class="nav-burger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero-sm">
+  <div class="container">
+    <p class="section-label">Наша команда</p>
+    <h1 class="page-title">Мастера своего дела</h1>
+    <p class="page-sub">Профессионалы с опытом в лучших ресторанах мира</p>
+    <div class="gold-rule" style="margin:1.2rem auto 0"></div>
+  </div>
+</div>
+
+<div class="container" style="padding-top:3rem;padding-bottom:5rem">
+  <div class="filter-tabs" id="pos-tabs" style="margin-bottom:2.5rem;justify-content:center">
+    <button class="filter-tab active" data-pos="all" onclick="filterStaff(this)">Все</button>
+  </div>
+  <div class="staff-preview-grid" id="staff-grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
+  </div>
+</div>
+
+<!-- STAFF DETAIL MODAL -->
+<div id="staff-modal" class="modal-overlay" style="display:none">
+  <div class="modal-box" style="max-width:560px;padding:0;overflow:hidden">
+    <button class="modal-close" onclick="closeModal('staff-modal')" style="z-index:2"></button>
+    <div id="staff-modal-content"></div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div id="auth-modal" class="modal-overlay" style="display:none">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('auth-modal')"></button>
+    <div class="modal-logo">Maison Élite</div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchTab(this,'tab-login')">Вход</button>
+      <button class="modal-tab" onclick="switchTab(this,'tab-reg')">Регистрация</button>
+    </div>
+    <div id="tab-login" class="modal-form">
+      <div class="form-group"><label>Email</label><input type="email" id="l-email"></div>
+      <div class="form-group"><label>Пароль</label><input type="password" id="l-pass"></div>
+      <button class="btn-gold-full" onclick="doLogin()">Войти</button>
+    </div>
+    <div id="tab-reg" class="modal-form" style="display:none">
+      <div class="form-group"><label>Имя *</label><input type="text" id="r-name"></div>
+      <div class="form-group"><label>Email *</label><input type="email" id="r-email"></div>
+      <div class="form-group"><label>Пароль *</label><input type="password" id="r-pass"></div>
+      <div class="form-group"><label>Роль</label>
+        <div class="role-select" id="role-select">
+          <div class="role-opt active" data-role="client" onclick="selectRole(this)"><span class="role-icon"></span><span class="role-name">Клиент</span></div>
+          <div class="role-opt" data-role="cook" onclick="selectRole(this)"><span class="role-icon"></span><span class="role-name">Повар</span></div>
+          <div class="role-opt" data-role="driver" onclick="selectRole(this)"><span class="role-icon"></span><span class="role-name">Водитель</span></div>
+          <div class="role-opt" data-role="admin" onclick="selectRole(this)"><span class="role-icon"></span><span class="role-name">Админ</span></div>
+        </div>
+      </div>
+      <button class="btn-gold-full" onclick="doRegister()">Зарегистрироваться</button>
+    </div>
+    <div id="auth-msg" class="auth-msg"></div>
+  </div>
+</div>
+
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 Maison Élite</span></div></div></footer>
+
+<script src="js/common.js"></script>
+<script src="js/staff.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>О нас — Maison Élite</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav id="nav" class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <svg class="logo-svg" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="20" stroke="currentColor" stroke-width="0.8"/><path d="M14 18 Q22 14 30 18" stroke="currentColor" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M14 22 Q22 26 30 22" stroke="currentColor" stroke-width="1" fill="none" stroke-linecap="round"/></svg>
+      <span>Maison Élite</span>
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html" class="nav-link">Главная</a>
+      <a href="menu.html" class="nav-link">Меню</a>
+      <a href="staff.html" class="nav-link">Персонал</a>
+      <a href="order.html" class="nav-link">Заказать</a>
+      <a href="about.html" class="nav-link active">О нас</a>
+    </div>
+    <div class="nav-actions">
+      <div id="nav-user-block" style="display:none" class="nav-user-block">
+        <span id="nav-username"></span>
+        <button class="btn-ghost" onclick="logout()">Выйти</button>
+        <a href="cabinet.html" class="btn-outline-sm">Кабинет</a>
+      </div>
+      <button id="nav-auth-btn" class="btn-gold" onclick="openModal('auth-modal')">Войти</button>
+      <button class="nav-burger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero-sm">
+  <div class="container">
+    <p class="section-label">История</p>
+    <h1 class="page-title">О Maison Élite</h1>
+    <div class="gold-rule" style="margin:1rem auto 0"></div>
+  </div>
+</div>
+
+<section class="about-section">
+  <div class="container">
+    <div class="about-grid fade-in">
+      <div class="about-text">
+        <p class="section-label">Наша история</p>
+        <h2 class="section-title" style="text-align:left;font-size:2.2rem">Гастрономия как искусство</h2>
+        <div class="gold-rule" style="margin:1rem 0 1.5rem"></div>
+        <p>Maison Élite — это больше, чем кейтеринговая компания. Мы создаём гастрономические события, которые запоминаются на всю жизнь. Каждое блюдо — это произведение искусства, созданное с душой и профессионализмом.</p>
+        <p>Основанная в 2026 году, наша компания объединила лучших шеф-поваров Могилёва с опытом работы в Европе и мишленовских ресторанах. Мы верим, что прекрасная еда способна объединять людей и создавать волшебные моменты.</p>
+        <p>От камерного семейного ужина до грандиозного корпоративного банкета — мы подходим к каждому заказу с одинаковой тщательностью и страстью.</p>
+        <div class="about-stats">
+          <div class="about-stat"><div class="about-stat-num">200+</div><div class="about-stat-lbl">Мероприятий проведено</div></div>
+          <div class="about-stat"><div class="about-stat-num">15</div><div class="about-stat-lbl">Шеф-поваров в команде</div></div>
+          <div class="about-stat"><div class="about-stat-num">98%</div><div class="about-stat-lbl">Довольных клиентов</div></div>
+          <div class="about-stat"><div class="about-stat-num">50+</div><div class="about-stat-lbl">Позиций в меню</div></div>
+        </div>
+      </div>
+      <div class="about-img-wrap">
+        <div class="about-img-box"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-quote" style="background:var(--bg2)">
+  <div class="container">
+    <blockquote class="quote-block">
+      <div class="quote-mark">"</div>
+      <p>Каждый заказ — это новая история.<br>Мы рассказываем её через вкус, аромат и красоту подачи.</p>
+      <cite>— Александр Морозов, шеф-повар</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section style="padding:5rem 0">
+  <div class="container" style="text-align:center">
+    <p class="section-label">Свяжитесь с нами</p>
+    <h2 class="section-title">Готовы обсудить ваш заказ?</h2>
+    <div class="gold-rule" style="margin:1rem auto 2rem"></div>
+    <div style="display:flex;gap:3rem;justify-content:center;flex-wrap:wrap;color:var(--text2)">
+      <div style="text-align:center"><div style="font-size:1.5rem;margin-bottom:0.5rem"></div><div>+375 (29) 000-00-00</div></div>
+      <div style="text-align:center"><div style="font-size:1.5rem;margin-bottom:0.5rem"></div><div>info@maison-elite.by</div></div>
+      <div style="text-align:center"><div style="font-size:1.5rem;margin-bottom:0.5rem"></div><div>Могилёв, Беларусь</div></div>
+    </div>
+    <div style="margin-top:2rem"><a href="order.html" class="btn-gold" style="padding:0.9rem 3rem;font-size:0.85rem">Оформить заказ</a></div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 Maison Élite</span></div></div></footer>
+<div id="auth-modal" class="modal-overlay" style="display:none"><div class="modal-box"><button class="modal-close" onclick="closeModal('auth-modal')"></button><div class="modal-logo">Maison Élite</div><div id="auth-msg" class="auth-msg"></div></div></div>
+<script src="js/common.js"></script>
+</body>
+</html>
